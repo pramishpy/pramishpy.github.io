@@ -42,25 +42,24 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 function initContactFeatures() {
-    // Copy Email Trigger
-    const copyEmailBtn = document.getElementById('copy-email-btn');
-    const copyTooltip = document.getElementById('copy-tooltip');
-
-    if (copyEmailBtn) {
-        copyEmailBtn.addEventListener('click', async () => {
-            const email = "pramish.pandey@usm.edu";
+    // Copy Email Triggers (primary and secondary)
+    document.querySelectorAll('.copy-email-btn').forEach((btn) => {
+        const tooltip = btn.querySelector('.copy-tooltip');
+        btn.addEventListener('click', async () => {
+            const email = btn.dataset.email;
+            if (!email) return;
             try {
                 await navigator.clipboard.writeText(email);
-                if (copyTooltip) {
-                    copyTooltip.classList.add('show');
-                    setTimeout(() => copyTooltip.classList.remove('show'), 2500);
+                if (tooltip) {
+                    tooltip.classList.add('show');
+                    setTimeout(() => tooltip.classList.remove('show'), 2500);
                 }
                 showToast("Email copied to clipboard!", "success");
             } catch (err) {
                 showToast("Could not copy email automatically.", "error");
             }
         });
-    }
+    });
 
     // Contact Form Validation & Submission
     const contactForm = document.getElementById('contact-form');
