@@ -20,6 +20,7 @@
 @import "components/chatbot.css";
 @import "components/forms.css";
 @import "components/badges.css";
+@import "components/research.css";
 
 /* Animations, Keyframes & Accessibility */
 @import "animations.css";

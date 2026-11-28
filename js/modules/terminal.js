@@ -3,42 +3,46 @@
  */
 
 const terminalSnippets = {
-    "pipeline.py": [
-        { num: 1, html: '<span class="syn-keyword">import</span> torch, torchvision' },
-        { num: 2, html: '<span class="syn-keyword">from</span> pydantic <span class="syn-keyword">import</span> BaseModel' },
-        { num: 3, html: '<span class="syn-keyword">from</span> langchain.chains <span class="syn-keyword">import</span> LLMChain' },
-        { num: 4, html: '' },
-        { num: 5, html: '<span class="syn-keyword">class</span> <span class="syn-class">ResearchPipeline</span>:' },
-        { num: 6, html: '    <span class="syn-keyword">def</span> <span class="syn-func">__init__</span>(self, model_id: <span class="syn-class">str</span>):' },
-        { num: 7, html: '        self.device = <span class="syn-str">"cuda"</span> <span class="syn-keyword">if</span> torch.cuda.is_available() <span class="syn-keyword">else</span> <span class="syn-str">"cpu"</span>' },
-        { num: 8, html: '        self.records_processed = <span class="syn-num">50000</span>' },
-        { num: 9, html: '        self.eval_score = <span class="syn-num">0.984</span>' },
-        { num: 10, html: '' },
-        { num: 11, html: '    <span class="syn-keyword">async def</span> <span class="syn-func">run_inference</span>(self, sample_tensor):' },
-        { num: 12, html: '        <span class="syn-comment"># Optimized PyTorch ETL & morphological analysis</span>' },
-        { num: 13, html: '        output = self.model(sample_tensor.to(self.device))' },
-        { num: 14, html: '        <span class="syn-keyword">return</span> {<span class="syn-str">"status"</span>: <span class="syn-str">"optimal"</span>, <span class="syn-str">"latency_ms"</span>: <span class="syn-num">4.2</span>}' }
+    "question.md": [
+        { num: 1, html: '<span class="syn-comment"># Research question (Fall 2026)</span>' },
+        { num: 2, html: '' },
+        { num: 3, html: 'Federated learning shares <span class="syn-keyword">gradients</span>, not data.' },
+        { num: 4, html: 'Gradient-inversion attacks rebuild the data anyway.' },
+        { num: 5, html: '' },
+        { num: 6, html: 'Defenses (pruning, noise, encryption) shrink the leak,' },
+        { num: 7, html: 'but each one costs <span class="syn-str">accuracy</span> or <span class="syn-str">compute</span>.' },
+        { num: 8, html: '' },
+        { num: 9, html: '<span class="syn-func">How much of a defense\'s privacy comes from</span>' },
+        { num: 10, html: '<span class="syn-func">information it removes, and how much from</span>' },
+        { num: 11, html: '<span class="syn-func">randomness the attacker cannot see?</span>' }
     ],
-    "eval.sh": [
-        { num: 1, html: '<span class="syn-comment">#!/usr/bin/env bash</span>' },
-        { num: 2, html: '<span class="syn-keyword">set</span> -euo pipefail' },
-        { num: 3, html: '' },
-        { num: 4, html: '<span class="syn-func">echo</span> <span class="syn-str">"==> Starting Evaluation on 50,000 Polymer Microscopy Samples..."</span>' },
-        { num: 5, html: 'python -m pytest tests/test_morphology.py --benchmark' },
-        { num: 6, html: '<span class="syn-func">echo</span> <span class="syn-str">"==> Checking Row Level Security & PII boundaries: PASS"</span>' },
-        { num: 7, html: '<span class="syn-func">echo</span> <span class="syn-str">"==> Latency: 2.1ms/sample | Accuracy: 98.6% | Zero Leaks"</span>' },
-        { num: 8, html: '<span class="syn-func">echo</span> <span class="syn-str">"==> Build Status: READY FOR PRODUCTION"</span>' }
+    "harness.py": [
+        { num: 1, html: '<span class="syn-comment"># Sketch of the evaluation loop</span>' },
+        { num: 2, html: '<span class="syn-keyword">for</span> model <span class="syn-keyword">in</span> [<span class="syn-class">LeNet</span>(), <span class="syn-class">ResNet20_4</span>()]:' },
+        { num: 3, html: '    <span class="syn-keyword">for</span> defense <span class="syn-keyword">in</span> [<span class="syn-keyword">None</span>, prune, noisy_agg, encrypt]:' },
+        { num: 4, html: '        grads = client_update(model, batch, defense)' },
+        { num: 5, html: '        recon = gradient_inversion(model, grads)' },
+        { num: 6, html: '        log(model, defense,' },
+        { num: 7, html: '            leak=<span class="syn-func">psnr</span>(recon, batch),' },
+        { num: 8, html: '            utility=<span class="syn-func">test_acc</span>(model),' },
+        { num: 9, html: '            cost=<span class="syn-func">wall_clock</span>())' }
     ],
-    "metrics.json": [
+    "now.json": [
         { num: 1, html: '{' },
-        { num: 2, html: '  <span class="syn-str">"system_health"</span>: <span class="syn-str">"nominal"</span>,' },
-        { num: 3, html: '  <span class="syn-str">"records_synthesized"</span>: <span class="syn-num">50000</span>,' },
-        { num: 4, html: '  <span class="syn-str">"upload_speedup"</span>: <span class="syn-str">"97%"</span>,' },
-        { num: 5, html: '  <span class="syn-str">"gpa"</span>: <span class="syn-num">4.0</span>,' },
-        { num: 6, html: '  <span class="syn-str">"fellowships"</span>: [<span class="syn-str">"AI4ALL Ignite"</span>, <span class="syn-str">"MS AI Hub"</span>],' },
-        { num: 7, html: '  <span class="syn-str">"uptime"</span>: <span class="syn-str">"99.98%"</span>' },
+        { num: 2, html: '  <span class="syn-str">"degree"</span>: <span class="syn-str">"B.S. Computer Science, USM, May 2027"</span>,' },
+        { num: 3, html: '  <span class="syn-str">"gpa"</span>: <span class="syn-num">4.0</span>,' },
+        { num: 4, html: '  <span class="syn-str">"research"</span>: [<span class="syn-str">"federated learning privacy"</span>,' },
+        { num: 5, html: '               <span class="syn-str">"auditable AI"</span>, <span class="syn-str">"research data systems"</span>],' },
+        { num: 6, html: '  <span class="syn-str">"writing"</span>: <span class="syn-str">"polymer data platform manuscript"</span>,' },
+        { num: 7, html: '  <span class="syn-str">"next"</span>: <span class="syn-str">"CS PhD, Fall 2027"</span>' },
         { num: 8, html: '}' }
     ]
+};
+
+const statusMessages = {
+    "question.md": "This is the question my federated-learning project is built around.",
+    "harness.py": "Undefended attacks reproduced on LeNet and ResNet20-4. Defended runs in progress (Nov 2026).",
+    "now.json": "Applying to Computer Science PhD programs for Fall 2027."
 };
 
 export function initTerminal() {
@@ -47,7 +51,7 @@ export function initTerminal() {
     const runBtn = document.getElementById('terminal-run-btn');
     const copyBtn = document.getElementById('terminal-copy-btn');
     
-    let activeTab = "pipeline.py";
+    let activeTab = "question.md";
 
     function renderSnippet(tabKey) {
         if (!terminalBody) return;
@@ -86,15 +90,15 @@ export function initTerminal() {
 
             outputContainer.innerHTML = `
                 <div class="terminal-output">
-                    <span class="terminal-cursor"></span> <em>Executing ${activeTab}...</em>
+                    <span class="terminal-cursor"></span> <em>Reading ${activeTab}...</em>
                 </div>
             `;
 
             setTimeout(() => {
                 outputContainer.innerHTML = `
                     <div class="terminal-output terminal-output-success">
-                        <span class="terminal-output-badge">DONE</span>
-                        <strong>✓ Pipeline executed successfully:</strong> 0 errors, 4.2ms latency, memory: 312MB.
+                        <span class="terminal-output-badge">STATUS</span>
+                        ${statusMessages[activeTab] || ""}
                     </div>
                 `;
             }, 600);

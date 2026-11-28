@@ -5,49 +5,69 @@
 const knowledgeBase = [
     {
         keywords: ["hello", "hi", "hey", "greetings", "who are you", "what can you do"],
-        response: "Hello! I am Pramish's portfolio AI assistant. I can answer questions about his **Applied AI research**, **full-stack engineering projects**, **technical skills**, **4.0 GPA academic background**, or **how to collaborate with him**."
+        response: "Hello! I can answer questions about Pramish's **research**, **projects**, **PhD plans**, **education**, and **how to contact him**."
     },
     {
-        keywords: ["ai4all", "ignite", "cdc", "natality", "xgboost", "tabnet", "preterm", "bias", "fairness"],
-        response: "As an **AI4ALL Ignite Fellow**, Pramish engineered an end-to-end ML pipeline processing **24.9 million CDC Natality records**, optimizing XGBoost and TabNet on a 3-million-row stratified sample to predict preterm births. He audited bias with SHAP and g-computation, and deployed a Streamlit dashboard for responsible AI auditing."
+        keywords: ["research", "interest", "focus", "trustworthy", "study", "studies"],
+        response: "Pramish studies **trustworthy data systems**: making systems that hold sensitive data private, auditable, and accountable. His current project measures how well defenses protect **federated learning** against gradient-inversion attacks, with Dr. Ahmed Sherif at USM. He also built research data infrastructure for the Gu polymer lab and an auditable deepfake-detection proof of concept for the Mississippi Department of Public Safety."
     },
     {
-        keywords: ["ai", "langchain", "llm", "fellowship", "applied ai", "generative ai"],
-        response: "Pramish is an **AI4ALL Ignite Fellow** and completed an **AI Innovation Hub Fellowship** with the Mississippi Dept. of Information Technology Services, working across applied machine learning, LLM-backed document pipelines, and responsible AI auditing."
+        keywords: ["federated", "gradient", "inversion", "privacy", "sherif", "defense", "attack", "gi-nas", "shadowdef"],
+        response: "In federated learning, clients share gradients instead of raw data, but **gradient-inversion attacks** can rebuild the data from those gradients. Pramish surveyed seven families of defenses, built an evaluation harness, and reproduced undefended attacks on LeNet and ResNet20-4. He is now testing defenses (pruning, noisy aggregation, encryption) to measure the trade-off between privacy, accuracy, and compute. A paper is planned for Spring 2027."
     },
     {
-        keywords: ["polyvision", "microscopy", "c++", "qt", "opencv", "computer vision", "desktop"],
-        response: "<strong>PolyVision</strong> is a cross-platform C++20 / Qt 6 desktop application for polymer microscopy image analysis. It integrates OpenCV for automated morphological feature extraction and segmentation, achieving **10-15x faster processing** than manual methods with **95%+ detection accuracy**."
+        keywords: ["phd", "grad", "graduate", "apply", "applying", "fall 2027", "admission"],
+        response: "Yes. Pramish graduates in **May 2027** and is applying to **Computer Science PhD programs for Fall 2027**, with interests in privacy-preserving ML, federated learning security, and auditable AI. His CV is linked at the top of the page."
     },
     {
-        keywords: ["polymer morphology", "django", "etl", "records", "database", "50000", "usm", "publication", "manuscript"],
-        response: "At the **School of Polymer Science & Engineering (USM)**, Pramish designed a full-stack Django + React platform with PostgreSQL on GCP and Firebase Hosting, giving collaborators shared, sample-level access and cutting research data sorting and retrieval time by **90%**. Python pipelines ingested and synthesized **50,000+ raw files** across **20+ active studies**, forming the basis of a manuscript currently in preparation (<a href='https://polymermorphology.org' target='_blank' style='color:var(--accent-indigo); text-decoration:underline;'>polymermorphology.org</a>)."
+        keywords: ["deeptrace", "deepfake", "public safety", "dps", "forensic", "synthetic media", "audit trail"],
+        response: "**DeepTrace** is a deepfake-detection proof of concept for the Mississippi Department of Public Safety, built by the Synthetic Media Intercept team in the Mississippi AI Innovation Hub. Because the reports may be used in court, Pramish built the audio and video pipeline, a two-tier report (headline score plus evidence), and a SHA-256 hash-chained audit trail. Benchmarking on FaceForensics++ and ASVspoof is next."
     },
     {
-        keywords: ["nursing", "transcript", "licensure", "textract", "board of nursing", "fraud", "bedrock", "step functions"],
-        response: "For the **Mississippi State Board of Nursing**, Pramish architected a serverless **AWS Step Functions** pipeline orchestrating API Gateway and Lambda to automate transcript processing, extracting 16 structured fields via **Amazon Textract** and **Bedrock Nova Pro**. An 18-rule Python verification engine flags academic anomalies, backed by a React SPA with append-only audit logging."
+        keywords: ["ai4all", "ignite", "cdc", "natality", "xgboost", "tabnet", "preterm", "bias", "fairness", "equibirth"],
+        response: "As an **AI4ALL Ignite Fellow** (Jan to Sep 2026), Pramish worked on **EquiBirth AI**, a team project that pooled **24.9 million CDC birth records**, trained XGBoost and TabNet on a 3-million-row stratified sample to predict preterm birth, and audited the models for disparities with SHAP and g-computation. He built the data pipeline, tuned the models, ran the bias audit, and built the Streamlit dashboard."
+    },
+    {
+        keywords: ["polymer morphology", "polymer", "gu", "django", "records", "database", "50000", "publication", "manuscript", "paper"],
+        response: "At the **Gu Research Group** (USM School of Polymer Science and Engineering), Pramish built the Polymer Morphology data platform (Django, React, PostgreSQL, Google Cloud Run, Firebase). It holds 50,000+ files from 20+ studies and cut data sorting and retrieval time by about **90%**. A manuscript on the platform is in preparation (<a href='https://polymermorphology.org' target='_blank' style='color:var(--accent-indigo); text-decoration:underline;'>polymermorphology.org</a>)."
+    },
+    {
+        keywords: ["nursing", "transcript", "textract", "board of nursing", "fraud", "bedrock", "step functions", "innovation hub"],
+        response: "As an **AI Innovation Hub Fellow** (Feb to May 2026), Pramish built a serverless AWS pipeline for the Mississippi State Board of Nursing that extracts 16 fields from PDF transcripts with Amazon Textract and Bedrock Nova Pro. An 18-rule verification engine flags anomalies for human review, and every AI decision is written to an append-only audit log."
+    },
+    {
+        keywords: ["polyvision", "microscopy", "c++", "qt", "opencv", "computer vision"],
+        response: "**PolyVision** is a C++ and Qt 6 desktop application that generates, analyzes, and visualizes polymer microscopy images, using edge detection and procedural noise models to batch-process 500+ scans."
     },
     {
         keywords: ["igor", "copilot", "gemini", "pywin32", "fastapi"],
-        response: "<strong>Igor Copilot</strong> is a FastAPI bridge integrating the Gemini API with Windows COM (pywin32) to automate WaveMetrics Igor Pro experimental software. It's containerized with Docker and uses strict static typing plus async testing (pytest-asyncio) for thread-safe desktop operations."
+        response: "**Igor Copilot** is a FastAPI bridge that connects the Gemini API to WaveMetrics Igor Pro through Windows COM, so researchers can drive the analysis software in plain language."
     },
     {
-        keywords: ["clean-slate", "expungement", "entrepreneurship", "hult prize", "co-founder", "treasurer", "leadership"],
-        response: "Pramish **co-founded Clean-Slate**, an automated legal-document platform guiding eligible individuals through criminal record expungement — raising **$1,500** in non-dilutive funding including the Hult Prize Campus Final. He also serves as **Treasurer of the USM Entrepreneurship Society**."
+        keywords: ["clean-slate", "expungement", "entrepreneurship", "hult prize", "co-founder", "treasurer", "leadership", "hisaab", "hatchathon", "pitch"],
+        response: "Pramish **co-founded Clean-Slate**, a guided expungement platform that won $1,000 at the Hult Prize campus final and $500 from Checkpoint. He is **Treasurer of the USM Entrepreneurship Society**, pitched **Hisaab** (receipt-to-reimbursement software) at Pitch Night in October 2026, and competed in **Hatchathon 2026**."
     },
     {
         keywords: ["skills", "technologies", "languages", "stack", "tools", "python", "frameworks"],
-        response: "Pramish's core technical stack includes:\n- **Languages:** Python, TypeScript, JavaScript, C++, SQL, Go\n- **AI/ML:** PyTorch, scikit-learn, XGBoost, Hugging Face, LangChain, SHAP, OpenCV, NLTK\n- **Backend & Cloud:** React, Next.js, Django, FastAPI, PostgreSQL, AWS (Lambda/Textract/Bedrock), GCP, Firebase, Docker\n- **Specializations:** Data Governance (PII/PHI), ETL Pipelines, Responsible AI Auditing."
+        response: "Pramish's main tools:\n- **Languages:** Python, TypeScript, JavaScript, C++, SQL, Go\n- **ML:** PyTorch, scikit-learn, XGBoost, Hugging Face, SHAP, OpenCV\n- **Systems:** Django, FastAPI, React, PostgreSQL, AWS, Google Cloud, Firebase, Docker"
     },
     {
-        keywords: ["education", "gpa", "degree", "university", "usm", "coursework", "presidents list", "scholarship"],
-        response: "Pramish is pursuing a **B.S. in Computer Science at The University of Southern Mississippi** (Expected May 2027). He maintains a perfect **4.0/4.0 GPA**, has earned the **President's List for 5 consecutive semesters**, and holds the **Academic Excellence Scholarship** (full tuition, merit-based)."
+        keywords: ["education", "gpa", "degree", "university", "usm", "coursework", "presidents list", "scholarship", "upsilon"],
+        response: "Pramish is completing a **B.S. in Computer Science at The University of Southern Mississippi** (May 2027) with a **4.0 GPA**, the President's List for five consecutive semesters, and a full-tuition Academic Excellence Scholarship. He was invited to Upsilon Pi Epsilon in 2026."
     },
     {
-        keywords: ["contact", "email", "hire", "collaborate", "reach", "phone", "location", "message"],
-        response: "You can reach Pramish directly at **pramish.pandey@usm.edu** or via the contact form on this page. You can also connect with him on <a href='https://linkedin.com/in/pramishpy' target='_blank' style='color:var(--accent-indigo); text-decoration:underline;'>LinkedIn</a> and explore his code on <a href='https://github.com/pramishpy' target='_blank' style='color:var(--accent-indigo); text-decoration:underline;'>GitHub</a>."
+        keywords: ["contact", "email", "collaborate", "reach", "location", "message", "cv", "resume"],
+        response: "Email Pramish at **pramish.pandey@usm.edu** or use the form on this page. His CV is <a href='resources/cv.pdf' target='_blank' style='color:var(--accent-indigo); text-decoration:underline;'>here</a>, and his code is on <a href='https://github.com/pramishpy' target='_blank' style='color:var(--accent-indigo); text-decoration:underline;'>GitHub</a>."
     }
 ];
+
+// Short keywords must match whole words (so "hi" does not match "his");
+// longer keywords match at the start of a word (so "apply" matches "applying").
+function keywordMatches(text, keyword) {
+    const escaped = keyword.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const pattern = keyword.length <= 3 ? `\\b${escaped}\\b` : `\\b${escaped}`;
+    return new RegExp(pattern, 'i').test(text);
+}
 
 export function initChatbot() {
     const launcher = document.getElementById('chatbot-launcher');
@@ -67,7 +87,7 @@ export function initChatbot() {
         inputField?.focus();
         
         if (messagesContainer.children.length === 0) {
-            appendBotMessage("Hi! I'm Pramish's portfolio AI assistant. Ask me anything about his research, projects, skills, or experience!");
+            appendBotMessage("Hi! I'm a small assistant for this site. Ask about Pramish's research, projects, or PhD plans.");
         }
     }
 
@@ -162,12 +182,12 @@ export function initChatbot() {
         const normalized = query.toLowerCase().trim();
 
         for (const item of knowledgeBase) {
-            if (item.keywords.some(k => normalized.includes(k))) {
+            if (item.keywords.some(k => keywordMatches(normalized, k))) {
                 return item.response;
             }
         }
 
-        return "I'm not completely certain about that specific topic, but I'd be happy to share details on Pramish's **Applied AI research**, **PolyVision desktop app**, **50k+ record ETL platforms**, **academic honors**, or **how to contact him directly**.";
+        return "I don't have an answer for that one. Try asking about Pramish's **research**, **federated learning work**, **PhD plans**, **projects**, or **how to contact him**.";
     }
 
     function handleSend() {
