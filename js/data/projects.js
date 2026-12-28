@@ -168,7 +168,7 @@ export const projectsData = [
         summary: "Browser-based coding lessons with client-side Python execution (Skulpt) and syntax highlighting (PrismJS).",
         highlight: "Lessons check answers instantly in the browser with no server.",
         techStack: ["JavaScript", "Skulpt", "PrismJS"],
-        liveUrl: "https://pramishpandey.com.np/CodeBusters/",
+        liveUrl: "https://codebusters-lemon.vercel.app/",
         githubUrl: "https://github.com/pramishpy/CodeBusters",
         caseStudyUrl: null
     }
